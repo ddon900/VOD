@@ -82,7 +82,7 @@ import java.util.Objects;
 import me.jessyan.autosize.utils.AutoSizeUtils;
 
 public class HomeActivity extends BaseActivity {
-    private static final float TOP_LAYOUT_HEIGHT_MM = 110.0f;
+    private static final float TOP_LAYOUT_HEIGHT_MM = 80.0f;
 
     private LinearLayout topLayout;
     private LinearLayout contentLayout;

@@ -1,6 +1,6 @@
 apply plugin: 'com.android.application'
 
-// 酒店影音正式签名配置
+// 酒店点播正式签名配置
 def vodKeystoreProps = new Properties()
 def vodKeystoreFile = rootProject.file('vod-key.properties')
 if (vodKeystoreFile.exists()) {
@@ -134,7 +134,7 @@ android {
             def flavorNames = variant.productFlavors.collect { it.name }.join('-')
             // 构建自定义文件名
             def fileName = variant.buildType.name == 'release'
-                    ? "酒店影音-${variant.versionName}.apk"
+                    ? "酒店点播-${variant.versionName}.apk"
                     : "TVBox_${variant.buildType.name}-${flavorNames}.apk"
             outputFileName = fileName
         }

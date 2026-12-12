@@ -24,7 +24,7 @@ import com.lzy.okgo.model.Response;
 import java.io.File;
 
 /**
- * 酒店影音 - 自动更新（Gitee Release）
+ * 酒店点播 - 自动更新（Gitee Release）
  * 与「酒店直播」共用 ddon900/hdtv 仓库，通过 tag 前缀 "vod-v" 区分。
  * 例如 vod-v1.6.8 -> 版本号 1.6.8，下载该 Release 的第一个 APK 附件。
  */
@@ -62,8 +62,9 @@ public class UpdateManager {
                                     if (assets != null && assets.size() > 0) {
                                         JsonObject a0 = assets.get(0).getAsJsonObject();
                                         String name = getStr(a0, "name", "");
-                                        // 只认本应用的 APK（名称含 酒店影音 或 VOD），避免误下酒店直播包
-                                        if (name.contains("酒店影音") || name.toLowerCase().contains("vod")) {
+                                        // 只认本应用的 APK（名称含 酒店点播/酒店影音 或 VOD），兼容旧发布附件
+                                        if (name.contains("酒店点播") || name.contains("酒店影音")
+                                                || name.toLowerCase().contains("vod")) {
                                             downloadUrl = getStr(a0, "browser_download_url", "");
                                         }
                                     }
@@ -90,7 +91,7 @@ public class UpdateManager {
         String msg = "发现新版本 " + version + "\n\n" + (body == null ? "" : body);
         if (msg.length() > 500) msg = msg.substring(0, 500) + "\n…";
         new AlertDialog.Builder(activity)
-                .setTitle("酒店影音 更新")
+                .setTitle("酒店点播 更新")
                 .setMessage(msg)
                 .setPositiveButton("立即更新", (dialog, which) -> download(activity, url))
                 .setNegativeButton("稍后", null)
@@ -99,7 +100,7 @@ public class UpdateManager {
 
     private static void download(final Activity activity, final String url) {
         String dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getAbsolutePath();
-        String fileName = "酒店影音-update.apk";
+        String fileName = "酒店点播-update.apk";
         OkGo.<File>get(url)
                 .tag(activity)
                 .execute(new FileCallback(dir, fileName) {

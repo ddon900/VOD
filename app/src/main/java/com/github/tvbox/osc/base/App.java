@@ -76,7 +76,7 @@ public class App extends MultiDexApplication {
         if (!Hawk.contains(HawkConfig.PLAY_TYPE) || Hawk.get(HawkConfig.PLAY_TYPE, 2) == 0) {
             Hawk.put(HawkConfig.PLAY_TYPE, 2);
         }
-        // 酒店影音：按出厂截图预置默认设置（仅首次升级/安装时写入，之后不覆盖用户选择）
+        // 酒店点播：按出厂截图预置默认设置（仅首次升级/安装时写入，之后不覆盖用户选择）
         applyHotelDefaults();
         // 内置源历史记录
         initBuiltinSources();

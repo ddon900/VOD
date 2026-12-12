@@ -173,7 +173,7 @@ public class HomeActivity extends BaseActivity {
             useCacheConfig = bundle.getBoolean("useCache", false);
         }
         initData();
-        // 酒店影音：延迟检查 Gitee Release 更新（静默，无新版本不打扰）
+        // 酒店点播：延迟检查 Gitee Release 更新（静默，无新版本不打扰）
         getWindow().getDecorView().postDelayed(new Runnable() {
             @Override
             public void run() {

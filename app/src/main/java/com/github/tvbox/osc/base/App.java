@@ -35,6 +35,10 @@ import java.util.ArrayList;
 public class App extends MultiDexApplication {
     private static App instance;
 
+    private static final String BUILTIN_API_URL = "https://raw.giteeusercontent.com/ddon900/al/raw/master/jd.json";
+    private static final String BUILTIN_LIVE_API_URL = "https://raw.giteeusercontent.com/ddon900/al/raw/master/jd.txt";
+    private static final int HOTEL_DEFAULTS_VERSION = 1;
+
     private static P2PClass p;
     public static String burl;
     private static String dashData;
@@ -69,18 +73,42 @@ public class App extends MultiDexApplication {
         Hawk.init(this).build();
         Hawk.put(HawkConfig.DEBUG_OPEN, false);
         Hawk.put(HawkConfig.PLAYER_IS_LIVE, false);
-        if (!Hawk.contains(HawkConfig.PLAY_TYPE)) {
-            Hawk.put(HawkConfig.PLAY_TYPE, 2);
-        } else if (Hawk.get(HawkConfig.PLAY_TYPE, 2) == 0) {
+        if (!Hawk.contains(HawkConfig.PLAY_TYPE) || Hawk.get(HawkConfig.PLAY_TYPE, 2) == 0) {
             Hawk.put(HawkConfig.PLAY_TYPE, 2);
         }
-        // 酒店影音内置源：首次启动预置（jd.json 为点播配置，jd.txt 为直播源）
+        // 酒店影音：按出厂截图预置默认设置（仅首次升级/安装时写入，之后不覆盖用户选择）
+        applyHotelDefaults();
+        // 内置源历史记录
         initBuiltinSources();
     }
 
+    private void applyHotelDefaults() {
+        if (Hawk.get(HawkConfig.HOTEL_DEFAULTS_VERSION, 0) >= HOTEL_DEFAULTS_VERSION) {
+            return;
+        }
+        Hawk.put(HawkConfig.API_URL, BUILTIN_API_URL);
+        Hawk.put(HawkConfig.LIVE_API_URL, BUILTIN_LIVE_API_URL);
+        Hawk.put(HawkConfig.HOME_API, "天堂");
+        Hawk.put(HawkConfig.HOME_REC, 0);
+        Hawk.put(HawkConfig.HOME_REC_STYLE, true);
+        Hawk.put(HawkConfig.SEARCH_VIEW, 0);
+        Hawk.put(HawkConfig.FAST_SEARCH_MODE, true);
+        Hawk.put(HawkConfig.DEFAULT_LOAD_LIVE, false);
+        Hawk.put(HawkConfig.PLAY_TYPE, 2);
+        Hawk.put(HawkConfig.IJK_CODEC, "硬解码");
+        Hawk.put(HawkConfig.PLAY_RENDER, 0);
+        Hawk.put(HawkConfig.M3U8_PURIFY, true);
+        Hawk.put(HawkConfig.DANMU_OPEN, false);
+        Hawk.put(HawkConfig.DANMU_API_USE_DEFAULT, true);
+        Hawk.put(HawkConfig.DANMU_API, "");
+        Hawk.put(HawkConfig.AUTO_SWITCH_LINE, true);
+        Hawk.put(HawkConfig.DOH_URL, 0);
+        Hawk.put(HawkConfig.HOTEL_DEFAULTS_VERSION, HOTEL_DEFAULTS_VERSION);
+    }
+
     private void initBuiltinSources() {
-        final String api = "https://raw.giteeusercontent.com/ddon900/al/raw/master/jd.json";
-        final String live = "https://raw.giteeusercontent.com/ddon900/al/raw/master/jd.txt";
+        final String api = BUILTIN_API_URL;
+        final String live = BUILTIN_LIVE_API_URL;
         if (!Hawk.contains(HawkConfig.API_URL) || TextUtils.isEmpty(Hawk.get(HawkConfig.API_URL, ""))) {
             Hawk.put(HawkConfig.API_URL, api);
         }

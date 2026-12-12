@@ -33,7 +33,6 @@ public class DanmakuApi {
     private static final String TAG = DanmakuApi.class.getSimpleName();
 //    private static final String BUILTIN_API = "https://saas-oa.shyeguang.cn";
     private static final String BUILTIN_API = "https://logvardanmu.konfan.cn/87654321";
-    private static final String USE_DEFAULT_KEY = "danmu_api_use_default";
     private static final long BUILTIN_TIMEOUT = TimeUnit.SECONDS.toMillis(20);
     private static final int BUILTIN_MAX_RETRY = 2;
     private static final int EPISODE_QUERY_NUMBER = 0;
@@ -78,16 +77,16 @@ public class DanmakuApi {
     }
 
     public static boolean isUseDefault() {
-        return Hawk.get(USE_DEFAULT_KEY, false);
+        return Hawk.get(HawkConfig.DANMU_API_USE_DEFAULT, false);
     }
 
     public static void setUseDefault(boolean useDefault) {
-        Hawk.put(USE_DEFAULT_KEY, useDefault);
+        Hawk.put(HawkConfig.DANMU_API_USE_DEFAULT, useDefault);
         if (useDefault) Hawk.put(HawkConfig.DANMU_API, "");
     }
 
     public static void setCustomApi(String api) {
-        Hawk.put(USE_DEFAULT_KEY, false);
+        Hawk.put(HawkConfig.DANMU_API_USE_DEFAULT, false);
         Hawk.put(HawkConfig.DANMU_API, api);
     }
 

@@ -82,10 +82,16 @@ import java.util.Objects;
 import me.jessyan.autosize.utils.AutoSizeUtils;
 
 public class HomeActivity extends BaseActivity {
+    private static final float TOP_LAYOUT_HEIGHT_MM = 110.0f;
+
     private LinearLayout topLayout;
     private LinearLayout contentLayout;
     private TextView tvDate;
     private TextView tvName;
+    private LinearLayout topLive;
+    private LinearLayout topSearch;
+    private LinearLayout topPush;
+    private LinearLayout topSetting;
     private TvRecyclerView mGridView;
     private NoScrollViewPager mViewPager;
     private SourceViewModel sourceViewModel;
@@ -111,7 +117,7 @@ public class HomeActivity extends BaseActivity {
         @Override
         public void run() {
             Date date = new Date();
-            SimpleDateFormat timeFormat = new SimpleDateFormat("yyyy/MM/dd  E  HH:mm", Locale.CHINA);
+            SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm", Locale.CHINA);
             tvDate.setText(timeFormat.format(date));
             mHandler.postDelayed(this, 1000);
         }
@@ -133,7 +139,7 @@ public class HomeActivity extends BaseActivity {
             hideSysBar();
             ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) topLayout.getLayoutParams();
             params.topMargin = AutoSizeUtils.mm2px(HomeActivity.this, 10.0f);
-            params.height = AutoSizeUtils.mm2px(HomeActivity.this, 50.0f);
+            params.height = AutoSizeUtils.mm2px(HomeActivity.this, TOP_LAYOUT_HEIGHT_MM);
             topLayout.setLayoutParams(params);
             topLayout.setAlpha(1.0f);
             refreshTopInfoTextSize();
@@ -186,6 +192,7 @@ public class HomeActivity extends BaseActivity {
         this.contentLayout = findViewById(R.id.contentLayout);
         this.mGridView = findViewById(R.id.mGridView);
         this.mViewPager = findViewById(R.id.mViewPager);
+        initTopShortcuts();
         this.sortAdapter = new SortAdapter();
         this.mGridView.setLayoutManager(new V7LinearLayoutManager(this.mContext, 0, false));
         this.mGridView.setSpacingWithMargins(0, AutoSizeUtils.dp2px(this.mContext, 10.0f));
@@ -267,12 +274,11 @@ public class HomeActivity extends BaseActivity {
                     BaseLazyFragment baseLazyFragment = fragments.get(sortFocused);
                     if (baseLazyFragment instanceof UserFragment) {
                         refreshHomeSort();
-                        return true;
-                    }
-                    if (baseLazyFragment instanceof GridFragment) {
+                    } else if (baseLazyFragment instanceof GridFragment) {
                         ((GridFragment) baseLazyFragment).forceRefresh();
-                        return true;
                     }
+                    if (topLive != null) topLive.requestFocus();
+                    return true;
                 }
                 if (direction != View.FOCUS_DOWN) {
                     return false;
@@ -325,6 +331,55 @@ public class HomeActivity extends BaseActivity {
         //mHandler.postDelayed(mFindFocus, 500);
     }
 
+
+    private final View.OnFocusChangeListener topShortcutFocusChangeListener = (v, hasFocus) ->
+            v.animate().scaleX(hasFocus ? 1.05f : 1.0f).scaleY(hasFocus ? 1.05f : 1.0f)
+                    .setDuration(200).setInterpolator(new BounceInterpolator()).start();
+
+    private final View.OnClickListener topShortcutClickListener = v -> {
+        FastClickCheckUtil.check(v);
+        int id = v.getId();
+        if (id == R.id.tvLive) {
+            jumpActivity(LivePlayActivity.class);
+        } else if (id == R.id.tvSearch) {
+            jumpActivity(SearchActivity.class);
+        } else if (id == R.id.tvPush) {
+            jumpActivity(PushActivity.class);
+        } else if (id == R.id.tvSetting) {
+            jumpActivity(SettingActivity.class);
+        }
+    };
+
+    private void initTopShortcuts() {
+        topLive = findViewById(R.id.tvLive);
+        topSearch = findViewById(R.id.tvSearch);
+        topPush = findViewById(R.id.tvPush);
+        topSetting = findViewById(R.id.tvSetting);
+        View[] shortcuts = {topLive, topSearch, topPush, topSetting};
+        for (View v : shortcuts) {
+            v.setOnClickListener(topShortcutClickListener);
+            v.setOnFocusChangeListener(topShortcutFocusChangeListener);
+            v.setOnKeyListener((view, keyCode, event) -> {
+                if (event.getAction() == KeyEvent.ACTION_DOWN && keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
+                    focusFirstSortTab();
+                    return true;
+                }
+                return false;
+            });
+        }
+    }
+
+    private void focusFirstSortTab() {
+        if (mGridView == null) return;
+        mGridView.post(() -> {
+            RecyclerView.LayoutManager lm = mGridView.getLayoutManager();
+            View child = lm == null ? null : lm.findViewByPosition(0);
+            if (child != null) {
+                mGridView.setSelectedPosition(0);
+                child.requestFocus();
+            }
+        });
+    }
 
     private boolean skipNextUpdate = false;
 
@@ -698,7 +753,7 @@ public class HomeActivity extends BaseActivity {
             return;
         }
         tvName.setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.ts_30));
-        tvDate.setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.ts_26));
+        tvDate.setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.ts_30));
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -799,7 +854,7 @@ public class HomeActivity extends BaseActivity {
                             AutoSizeUtils.mm2px(this.mContext, 10.0f),
                             AutoSizeUtils.mm2px(this.mContext, 0.0f)),
                     ObjectAnimator.ofObject(viewObj, "height", new IntEvaluator(),
-                            AutoSizeUtils.mm2px(this.mContext, 50.0f),
+                            AutoSizeUtils.mm2px(this.mContext, TOP_LAYOUT_HEIGHT_MM),
                             AutoSizeUtils.mm2px(this.mContext, 1.0f)),
                     ObjectAnimator.ofFloat(this.topLayout, "alpha", 1.0f, 0.0f));
             animatorSet.setDuration(200);
@@ -812,7 +867,7 @@ public class HomeActivity extends BaseActivity {
                             AutoSizeUtils.mm2px(this.mContext, 10.0f)),
                     ObjectAnimator.ofObject(viewObj, "height", new IntEvaluator(),
                             AutoSizeUtils.mm2px(this.mContext, 1.0f),
-                            AutoSizeUtils.mm2px(this.mContext, 50.0f)),
+                            AutoSizeUtils.mm2px(this.mContext, TOP_LAYOUT_HEIGHT_MM)),
                     ObjectAnimator.ofFloat(this.topLayout, "alpha", 0.0f, 1.0f));
             animatorSet.setDuration(200);
             animatorSet.start();

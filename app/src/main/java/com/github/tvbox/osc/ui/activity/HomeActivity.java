@@ -58,6 +58,7 @@ import com.github.tvbox.osc.util.FileUtils;
 import com.github.tvbox.osc.util.HawkConfig;
 import com.github.tvbox.osc.util.LOG;
 import com.github.tvbox.osc.util.MD5;
+import com.github.tvbox.osc.util.UpdateManager;
 import com.github.tvbox.osc.viewmodel.SourceViewModel;
 import com.orhanobut.hawk.Hawk;
 import com.owen.tvrecyclerview.widget.TvRecyclerView;
@@ -166,6 +167,16 @@ public class HomeActivity extends BaseActivity {
             useCacheConfig = bundle.getBoolean("useCache", false);
         }
         initData();
+        // 酒店影音：延迟检查 Gitee Release 更新（静默，无新版本不打扰）
+        getWindow().getDecorView().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    UpdateManager.check(HomeActivity.this);
+                } catch (Throwable t) {
+                }
+            }
+        }, 3000);
     }
 
     private void initView() {

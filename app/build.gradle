@@ -1,13 +1,29 @@
 apply plugin: 'com.android.application'
 
+// 酒店影音正式签名配置
+def vodKeystoreProps = new Properties()
+def vodKeystoreFile = rootProject.file('vod-key.properties')
+if (vodKeystoreFile.exists()) {
+    vodKeystoreFile.withInputStream { vodKeystoreProps.load(it) }
+}
+
 android {
     compileSdkVersion 33
 
+    signingConfigs {
+        release {
+            storeFile rootProject.file(vodKeystoreProps.getProperty('storeFile', 'vod-release.jks'))
+            storePassword vodKeystoreProps.getProperty('storePassword', '')
+            keyAlias vodKeystoreProps.getProperty('keyAlias', '')
+            keyPassword vodKeystoreProps.getProperty('keyPassword', '')
+        }
+    }
+
     defaultConfig {
-        applicationId 'com.github.tvbox.osc.jun'
+        applicationId 'com.Alang.VOD'
         targetSdkVersion 28
-        versionCode 1
-        versionName '1.0.0'
+        versionCode 168
+        versionName '1.6.8'
         multiDexEnabled true
         //设置room的Schema的位置
         javaCompileOptions {
@@ -101,7 +117,8 @@ android {
             minifyEnabled false
         }
         release {
-            minifyEnabled true
+            minifyEnabled false
+            signingConfig signingConfigs.release
         }
     }
 
@@ -116,7 +133,9 @@ android {
         variant.outputs.configureEach { output ->
             def flavorNames = variant.productFlavors.collect { it.name }.join('-')
             // 构建自定义文件名
-            def fileName = "TVBox_${variant.buildType.name}-${flavorNames}.apk"
+            def fileName = variant.buildType.name == 'release'
+                    ? "酒店影音-${variant.versionName}.apk"
+                    : "TVBox_${variant.buildType.name}-${flavorNames}.apk"
             outputFileName = fileName
         }
     }

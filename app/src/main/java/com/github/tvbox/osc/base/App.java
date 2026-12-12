@@ -1,6 +1,7 @@
 package com.github.tvbox.osc.base;
 
 import android.app.Activity;
+import android.text.TextUtils;
 import androidx.multidex.MultiDexApplication;
 
 import com.github.tvbox.osc.bean.VodInfo;
@@ -23,6 +24,8 @@ import com.github.catvod.crawler.JsLoader;
 
 import me.jessyan.autosize.AutoSizeConfig;
 import me.jessyan.autosize.unit.Subunits;
+
+import java.util.ArrayList;
 
 /**
  * @author pj567
@@ -70,6 +73,30 @@ public class App extends MultiDexApplication {
             Hawk.put(HawkConfig.PLAY_TYPE, 2);
         } else if (Hawk.get(HawkConfig.PLAY_TYPE, 2) == 0) {
             Hawk.put(HawkConfig.PLAY_TYPE, 2);
+        }
+        // 酒店影音内置源：首次启动预置（jd.json 为点播配置，jd.txt 为直播源）
+        initBuiltinSources();
+    }
+
+    private void initBuiltinSources() {
+        final String api = "https://raw.giteeusercontent.com/ddon900/al/raw/master/jd.json";
+        final String live = "https://raw.giteeusercontent.com/ddon900/al/raw/master/jd.txt";
+        if (!Hawk.contains(HawkConfig.API_URL) || TextUtils.isEmpty(Hawk.get(HawkConfig.API_URL, ""))) {
+            Hawk.put(HawkConfig.API_URL, api);
+        }
+        if (!Hawk.contains(HawkConfig.LIVE_API_URL) || TextUtils.isEmpty(Hawk.get(HawkConfig.LIVE_API_URL, ""))) {
+            Hawk.put(HawkConfig.LIVE_API_URL, live);
+        }
+        // 写入 API 历史，方便用户在设置里切回内置源
+        ArrayList<String> apiHistory = Hawk.get(HawkConfig.API_HISTORY, new ArrayList<String>());
+        if (!apiHistory.contains(api)) {
+            apiHistory.add(0, api);
+            Hawk.put(HawkConfig.API_HISTORY, apiHistory);
+        }
+        ArrayList<String> liveHistory = Hawk.get(HawkConfig.LIVE_API_HISTORY, new ArrayList<String>());
+        if (!liveHistory.contains(live)) {
+            liveHistory.add(0, live);
+            Hawk.put(HawkConfig.LIVE_API_HISTORY, liveHistory);
         }
     }
 

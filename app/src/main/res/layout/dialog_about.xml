@@ -16,4 +16,13 @@
         android:textColor="@color/dialog_text_primary"
         android:textSize="@dimen/ts_24" />
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/vs_20"
+        android:text="酒店影音 v1.6.8"
+        android:textColor="@color/dialog_text_primary"
+        android:textSize="@dimen/ts_22" />
+
 </LinearLayout>

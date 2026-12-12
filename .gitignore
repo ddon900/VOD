@@ -101,3 +101,10 @@ lint/tmp/
 .temp/
 output-metadata.json
 .py/
+# 酒店影音正式签名（不入库）
+vod-key.properties
+vod-release.jks
+*.jks
+*.keystore
+*.bak-vod
+local.properties

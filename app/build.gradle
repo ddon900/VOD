@@ -8,7 +8,8 @@ if (vodKeystoreFile.exists()) {
 }
 
 android {
-    compileSdkVersion 33
+    namespace 'com.github.tvbox.osc'
+    compileSdkVersion 35
 
     signingConfigs {
         release {
@@ -22,8 +23,8 @@ android {
     defaultConfig {
         applicationId 'com.Alang.VOD'
         targetSdkVersion 28
-        versionCode 168
-        versionName '1.6.8'
+        versionCode 169
+        versionName '1.6.9'
         multiDexEnabled true
         //设置room的Schema的位置
         javaCompileOptions {
@@ -42,7 +43,7 @@ android {
     productFlavors {
         java {
             dimension "mode"
-            minSdkVersion 19
+            minSdkVersion 21
             ndk {
                 //noinspection ChromeOsAbiSupport
                 abiFilters 'armeabi-v7a', 'arm64-v8a'
@@ -51,7 +52,7 @@ android {
         }
         java32 {
             dimension "mode"
-            minSdkVersion 19
+            minSdkVersion 21
             ndk {
                 //noinspection ChromeOsAbiSupport
                 abiFilters 'armeabi-v7a'
@@ -68,7 +69,7 @@ android {
         }
         python {
             dimension "mode"
-            minSdkVersion 19
+            minSdkVersion 21
             ndk {
                 //noinspection ChromeOsAbiSupport
                 abiFilters 'armeabi-v7a', 'arm64-v8a'
@@ -77,7 +78,7 @@ android {
         }
         python32 {
             dimension "mode"
-            minSdkVersion 19
+            minSdkVersion 21
             ndk {
                 //noinspection ChromeOsAbiSupport
                 abiFilters 'armeabi-v7a'

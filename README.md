@@ -24,10 +24,10 @@
 | --- | --- |
 | 应用名 | 酒店点播 |
 | 包名 | `com.Alang.VOD` |
-| versionName | `1.6.8` |
-| versionCode | `168` |
-| 最低系统 | Android 4.4（API 19） |
-| 发布通道 | Gitee `ddon900/hdtv` Release，tag 前缀 `vod-v` |
+| versionName | `1.6.9` |
+| versionCode | `169` |
+| 最低系统 | Android 5.0（API 21） |
+| 发布通道 | Gitee `ddon900/VOD` Release，tag 前缀 `vod-v` |
 | 源码仓库 | `github.com/ddon900/VOD` |
 
 ---
@@ -38,8 +38,10 @@
 - 首页顶栏：站点名后依次放置直播 / 搜索 / 推送 / 设置，右端仅显示时钟
 - 按钮样式：胶囊背景 `res/drawable/shape_top_shortcut.xml`，高度 60mm，圆角 30mm
 - 默认设置：播放器 EXO、硬解码、TextureView、去广告、自动换线、聚合搜索等按客房场景预置
-- 自动更新：`UpdateManager.java` 拉取 Gitee releases，仅处理 `vod-v` 前缀且附件名含「酒店点播 / 酒店影音 / VOD」的包
-- 关于页：显示版本号「酒店点播 v1.6.8」
+- 内置播放器：EXO 内核升级到 AndroidX Media3 1.8.0（原 ExoPlayer 2.19.1），保留字幕延迟、卡顿自动重载、音轨记忆、轨选择等定制；IJK 内核保留作为软解回退
+- 最低系统由 Android 4.4 提升到 Android 5.0（Media3 要求）
+- 自动更新：`UpdateManager.java` 拉取 Gitee `ddon900/VOD` 的 releases，仅处理 `vod-v` 前缀且附件名含「酒店点播 / 酒店影音 / VOD」的包
+- 关于页：显示版本号「酒店点播 v1.6.9」
 
 ---
 
@@ -48,6 +50,7 @@
 | 文件 | 作用 |
 | --- | --- |
 | `app/build.gradle` | 包名、版本、签名、输出文件名 |
+| `player/build.gradle` | 内置播放器内核版本（Media3 1.8.0） |
 | `app/src/main/java/.../base/App.java` | 首次启动预置配置与出厂默认设置 |
 | `app/src/main/java/.../util/HawkConfig.java` | 默认项常量 |
 | `app/src/main/java/.../util/UpdateManager.java` | Gitee 自动更新逻辑 |
@@ -64,7 +67,7 @@
 
 - JDK 17
 - Gradle 7.5（wrapper 会自动下载）
-- Android SDK，含 platform android-33 与 build-tools 33.0.1
+- Android SDK，含 platform android-35 与 build-tools 33.0.1（Media3 1.8.0 要求 compileSdk 35）
 - 本地签名文件 `vod-release.jks` 与 `vod-key.properties`（均不入仓库）
 
 构建 release 包：
@@ -76,7 +79,7 @@ JAVA_HOME=/path/to/jdk-17 ./gradlew assembleJava32Release --no-daemon
 产物位置：
 
 ```
-app/build/outputs/apk/java32/release/酒店点播-1.6.8.apk
+app/build/outputs/apk/java32/release/酒店点播-1.6.9.apk
 ```
 
 签名文件故意不提交到仓库。若需要自行构建正式包，请按 `vod-key.properties` 中约定的键名配置自己的 keystore。

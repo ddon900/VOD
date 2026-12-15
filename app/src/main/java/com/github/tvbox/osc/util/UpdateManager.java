@@ -31,7 +31,7 @@ import java.io.File;
 public class UpdateManager {
     // Gitee 仓库 releases 列表（按创建时间倒序）
     private static final String RELEASES_API =
-            "https://gitee.com/api/v5/repos/ddon900/hdtv/releases?per_page=30";
+            "https://gitee.com/api/v5/repos/ddon900/VOD/releases?per_page=30";
     private static final String TAG_PREFIX = "vod-v";
 
     /**
@@ -55,9 +55,12 @@ public class UpdateManager {
                                 String tag = getStr(rel, "tag_name", "");
                                 if (!tag.startsWith(TAG_PREFIX)) continue;
                                 int code = versionToCode(tag.substring(TAG_PREFIX.length()));
+                                // Gitee 返回顺序不保证倒序，逐个比较取最高版本，避免漏掉最新包
                                 if (code > latestCode) {
                                     latestCode = code;
                                     latestTag = tag;
+                                    body = getStr(rel, "body", "");
+                                    downloadUrl = null;
                                     JsonArray assets = rel.getAsJsonArray("assets");
                                     if (assets != null && assets.size() > 0) {
                                         JsonObject a0 = assets.get(0).getAsJsonObject();
@@ -68,8 +71,6 @@ public class UpdateManager {
                                             downloadUrl = getStr(a0, "browser_download_url", "");
                                         }
                                     }
-                                    body = getStr(rel, "body", "");
-                                    break; // releases 已按时间倒序，第一个匹配的即最新
                                 }
                             }
                             if (latestTag != null && downloadUrl != null && !downloadUrl.isEmpty()) {

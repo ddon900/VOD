@@ -88,13 +88,21 @@ app/build/outputs/apk/java32/release/酒店点播-1.6.9.apk
 
 ## 发版流程
 
-1. 在源码中递增 `versionCode` 与 `versionName`
+1. 在源码中递增 `versionCode` 与 `versionName`，同步关于页文字 `dialog_about.xml`
 2. 编译 release 包，确认输出文件名与版本号一致
-3. 在 Gitee `ddon900/hdtv` 创建 Release，tag 必须为 `vod-v<版本号>`，例如 `vod-v1.6.9`
-4. 把 APK 作为**第一个附件**上传
-5. 客户端启动后会检查更新；当前版本与服务器一致时不会弹窗
+3. 在 Gitee `ddon900/VOD` 创建 Release，tag 必须为 `vod-v<版本号>`，例如 `vod-v1.6.9`
+4. 把 APK 作为**第一个附件**上传，附件名保持「酒店点播-<版本号>.apk」
+5. 同步更新源码仓库与 Gitee `ddon900/VOD` 的 README 版本表
+6. 客户端启动后会检查更新；当前版本与服务器一致时不会弹窗
 
-酒店直播使用 `v` 前缀 tag（如 `v2.6.8`），两者共用同一个 Gitee 仓库但不会互相误报更新。
+### 发布仓库分工
+
+| 应用 | 发布仓库 | tag 前缀 |
+| --- | --- | --- |
+| 酒店点播 | Gitee `ddon900/VOD` | `vod-v` |
+| 酒店直播 | Gitee `ddon900/hdtv` | `v` |
+
+`ddon900/hdtv` 上保留的 `vod-v1.6.9` 仅用于让仍在 1.6.8 的存量设备完成一次升级，之后客户端会改查 `ddon900/VOD`。后续新版本只发在 `ddon900/VOD`，不要在 `hdtv` 再新增 `vod-v` 包，避免两个仓库版本号不同步导致客户端读到旧版本。
 
 ---
 

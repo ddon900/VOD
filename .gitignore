@@ -1,0 +1,11 @@
+*.iml
+.gradle/
+/local.properties
+/vod-release.jks
+/vod-key.properties
+/app/build/
+/player/build/
+/pyramid/build/
+/quickjs/build/
+.idea/
+*.apk

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:background="@drawable/shape_danmu_setting_bg"
+    android:orientation="vertical"
+    android:padding="@dimen/vs_30">
+
+    <TextView
+        android:layout_width="@dimen/vs_600"
+        android:layout_height="wrap_content"
+        android:lineSpacingExtra="@dimen/ts_50"
+        android:lineSpacingMultiplier="0"
+        android:text="酒店点播是一款专为酒店客房电视打造的点播与直播聚合应用，集成全网优质影视资源与高清电视直播频道，为住客提供便捷流畅的观影体验。\n\n主要特性：\n• 内置 EXO 与 IJK 双播放器内核，智能切换，自适应各类片源\n• 支持 HLS、DASH、RTSP、MP4 等主流流媒体格式\n• EPG 节目指南，随时查看电视直播排片\n• 自定义配置地址，酒店可按需定制片源与界面\n• 纯净无广告，简洁遥控器操作界面\n\n本软件仅提供聚合展示功能，所有资源来自网络，软件不参与任何制作、上传、储存、下载等内容。软件仅供学习参考。"
+        android:textColor="@color/dialog_text_primary"
+        android:textSize="@dimen/ts_24" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/vs_20"
+        android:text="酒店点播 v1.7.0"
+        android:textColor="@color/dialog_text_primary"
+        android:textSize="@dimen/ts_22" />
+
+</LinearLayout>
